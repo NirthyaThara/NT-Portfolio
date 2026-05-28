@@ -1,0 +1,248 @@
+@import "tailwindcss";
+
+/* ── GRAYSCALE DESIGN SYSTEM ─────────────────────── */
+
+:root {
+  --gs-white: #ffffff;
+  --gs-50: #fafafa;
+  --gs-100: #f5f5f5;
+  --gs-200: #e5e5e5;
+  --gs-300: #d4d4d4;
+  --gs-400: #a3a3a3;
+  --gs-500: #737373;
+  --gs-600: #525252;
+  --gs-700: #404040;
+  --gs-800: #262626;
+  --gs-900: #171717;
+  --gs-950: #0a0a0a;
+  --gs-black: #000000;
+}
+
+/* ── GLOBAL RESET & SMOOTHNESS ────────────────────── */
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+  font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+/* ── SELECTION STYLING ────────────────────────────── */
+
+::selection {
+  background: rgba(0, 0, 0, 0.15);
+  color: inherit;
+}
+
+/* ── SCROLLBAR STYLING ────────────────────────────── */
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.35);
+}
+
+
+/* ── GRID BACKGROUND ──────────────────────────────── */
+
+.bg-grid {
+  background-image:
+    linear-gradient(rgba(0,0,0,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,0,0,0.04) 1px, transparent 1px);
+
+  background-size: 18px 18px;
+}
+
+
+/* ── CLICK SPARK (GRAYSCALE) ─────────────────────── */
+
+.spark {
+  position: fixed;
+
+  width: 8px;
+  height: 8px;
+
+  background: var(--gs-800);
+
+  border-radius: 9999px;
+
+  pointer-events: none;
+
+  transform: translate(-50%, -50%);
+
+  animation: spark-animation 0.7s ease-out forwards;
+
+  z-index: 9999;
+}
+
+@keyframes spark-animation {
+
+  from {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+
+  to {
+    opacity: 0;
+    transform:
+      translate(
+        calc(-50% + var(--x)),
+        calc(-50% + var(--y))
+      )
+      scale(0);
+  }
+}
+
+
+/* ── DOTS BACKGROUND ──────────────────────────────── */
+
+.bg-dots {
+  background-image:
+    radial-gradient(rgba(0,0,0,0.08) 1px, transparent 1px);
+
+  background-size: 22px 22px;
+}
+
+
+/* ── LINES BACKGROUND ─────────────────────────────── */
+
+.bg-lines {
+  background-image:
+    linear-gradient(
+      rgba(0,0,0,0.03) 1px,
+      transparent 1px
+    );
+
+  background-size: 100% 18px;
+}
+
+
+/* ── WAVE BACKGROUND ──────────────────────────────── */
+
+.bg-wave {
+  background-image:
+    repeating-radial-gradient(
+      circle at 0 0,
+      rgba(0,0,0,0.03),
+      transparent 40px
+    );
+}
+
+
+/* ── NOISE BACKGROUND ─────────────────────────────── */
+
+.bg-noise {
+  background-image:
+    radial-gradient(rgba(0,0,0,0.05) 1px, transparent 1px);
+
+  background-size: 4px 4px;
+}
+
+
+/* ── SECTION DIVIDER DECORATION ───────────────────── */
+
+.section-divider {
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(0, 0, 0, 0.1) 20%,
+    rgba(0, 0, 0, 0.1) 80%,
+    transparent 100%
+  );
+  margin: 0 auto;
+}
+
+
+/* ── ENHANCED ANIMATIONS ─────────────────────────── */
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+@keyframes pulseRing {
+  0% {
+    transform: scale(0.8);
+    opacity: 0.5;
+  }
+  80%, 100% {
+    transform: scale(2.2);
+    opacity: 0;
+  }
+}
+
+@keyframes grain {
+  0%, 100% { transform: translate(0, 0); }
+  10% { transform: translate(-5%, -10%); }
+  20% { transform: translate(-15%, 5%); }
+  30% { transform: translate(7%, -25%); }
+  40% { transform: translate(-5%, 25%); }
+  50% { transform: translate(-15%, 10%); }
+  60% { transform: translate(15%, 0%); }
+  70% { transform: translate(0%, 15%); }
+  80% { transform: translate(3%, 35%); }
+  90% { transform: translate(-10%, 10%); }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.8s ease-out both;
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+/* ── SCROLL-DRIVEN REVEAL ─────────────────────────── */
+
+.reveal-on-scroll {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.reveal-on-scroll.revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+
+/* ── RESPONSIVE UTILITIES ─────────────────────────── */
+
+@media (max-width: 640px) {
+  .bg-grid {
+    background-size: 14px 14px;
+  }
+}
